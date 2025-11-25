@@ -1,0 +1,89 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "modernsurfer"
+version = "0.1.1"
+description = "Fast and accurate brain MRI segmentation based on nnU-Net"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "Apache-2.0"}
+authors = [
+    {name = "Aaron Choi", email = "aaron.choi@alumni.utoronto.ca"},
+]
+maintainers = [
+    {name = "Aaron Choi", email = "aaron.choi@alumni.utoronto.ca"},
+]
+keywords = [
+    "medical imaging",
+    "segmentation", 
+    "brain MRI",
+    "nnU-Net",
+    "deep learning",
+    "neuroimaging"
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Healthcare Industry",
+    "Topic :: Scientific/Engineering :: Medical Science Apps.",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Image Recognition",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: OS Independent",
+]
+
+dependencies = [
+    "torch>=2.0.0",
+    "torchvision",
+    "torchaudio",
+    "nibabel>=3.2.0",
+    "numpy>=1.22.0",
+    "scipy>=1.10.0",
+    "SimpleITK",
+    "batchgenerators>=0.25",
+    "acvl-utils>=0.2",
+    "pandas>=1.3.0",
+    "tqdm>=4.63.0",
+    "openpyxl",
+    "scikit-image>=0.19.0",
+    "pyyaml",
+    "coloredlogs",
+    "humanfriendly",
+    "pydicom>=2.3.0",
+    "cupy-cuda12x==12.3.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "black>=23.0",
+    "flake8>=6.0",
+    "mypy>=1.0",
+]
+all = ["modernsurfer[cuda,dev]"]
+
+[project.scripts]
+modernsurfer = "modernsurfer.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/JunMa11/ModernSurfer"
+Repository = "https://github.com/JunMa11/ModernSurfer"
+Issues = "https://github.com/JunMa11/ModernSurfer/issues"
+Documentation = "https://github.com/JunMa11/ModernSurfer#readme"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["modernsurfer*"]
+exclude = ["tests*", "docs*"]
+
+[tool.setuptools.package-data]
+modernsurfer = [
+    "models/*.pth",
+    "models/*.json",
+    "py.typed"
+]

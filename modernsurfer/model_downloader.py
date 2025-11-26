@@ -12,7 +12,7 @@ from tqdm import tqdm
 # Example: https://drive.google.com/file/d/FILE_ID/view?usp=sharing
 MODEL_FILES = {
     'checkpoint_final.pth': {
-        'file_id': 'YOUR_FILE_ID',  # Extract from Google Drive link
+        'file_id': '1L8pJPTR5SMl1VsW8R5uCX0ODI69dJFDo',  # Extract from Google Drive link
         'size_mb': 788,
     },
     'dataset.json': {

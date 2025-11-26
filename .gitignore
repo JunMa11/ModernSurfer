@@ -113,4 +113,8 @@ ENV/
 
 *.model
 
+# Model weights (downloaded automatically)
+*.pth
+modernsurfer/models/fold_all/
+
 !documentation/assets/scribble_example.png
